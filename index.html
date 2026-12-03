@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>使い方のご紹介 - OP育成セミナー 宿題作成アプリ</title>
-    <meta name="description" content="OP育成セミナーの宿題スライドショーを作るアプリの使い方を、7つの短い動画で紹介します。">
+    <meta name="description" content="OP育成セミナーの宿題スライドショーを作るアプリについて、インストールと最初の起動、使い方の7つの章、個人情報を守って提出する方法を、短い動画で紹介します。">
     <link rel="icon" href="icon.png">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -31,6 +31,8 @@
         .now { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin-top: 14px; }
         .now .num { color: #d9660a; font-weight: 700; font-size: 0.95em; }
         .now .name { font-size: 1.2em; font-weight: 700; color: #1d1d1f; }
+        .vid-error { margin-top: 10px; padding: 10px 14px; border-radius: 8px; background: #fff4e5; border: 1px solid #f0b46e; color: #6b3d00; font-size: 0.95em; }
+        .vid-error button { font: inherit; font-size: 0.92em; margin-left: 8px; padding: 2px 12px; border-radius: 6px; border: 1px solid #d2a26a; background: #fff; cursor: pointer; }
         .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-top: 12px; }
         .controls button {
             font: inherit; font-size: 0.92em; padding: 6px 14px; border-radius: 8px;
@@ -49,9 +51,19 @@
         }
         .chapter:hover { background: #f7f7fa; }
         .chapter.on { border-color: #d9660a; background: #fff6ee; }
-        .chapter .num { flex: none; width: 3.6em; color: #d9660a; font-weight: 700; font-size: 0.92em; }
+        .chapter .num { flex: none; width: 4.6em; color: #d9660a; font-weight: 700; font-size: 0.92em; }
+        .chapter .num:empty { display: none; }
+        .part h2 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; font-size: 1.25em; }
+        .part h2 .step {
+            flex: none; align-self: center; display: inline-flex; align-items: center; justify-content: center;
+            width: 1.7em; height: 1.7em; border-radius: 50%; background: #d9660a; color: #fff; font-size: 0.8em;
+        }
+        .part h2 .sub { font-size: 0.78em; font-weight: 400; color: #6e6e73; }
+        .part .intro { color: #515154; font-size: 0.95em; margin-bottom: 12px; }
+        .part .intro strong { color: #1d1d1f; }
         .chapter .body { flex: 1; min-width: 0; }
         .chapter .name { display: block; font-weight: 700; color: #1d1d1f; }
+        .chapter .name .ph { display: inline-block; }
         .chapter .sum { display: block; color: #6e6e73; font-size: 0.88em; line-height: 1.5; }
         .chapter .time { flex: none; color: #6e6e73; font-size: 0.9em; font-variant-numeric: tabular-nums; }
         .chapter:focus-visible, .controls button:focus-visible { outline: 3px solid #2f7fd8; outline-offset: 2px; }
@@ -64,6 +76,10 @@
             header h1 { font-size: 1.35em; }
             .card { padding: 14px; }
             .controls label { margin-left: 0; width: 100%; }
+            .chapter { gap: 10px; padding: 10px 12px; }
+            /* 札の列はどの行も同じ幅（「第1章」が入る幅）。「Windows」のように長い札は文字を小さくして収める */
+            .chapter .num { width: 2.95rem; }
+            .chapter .num.long { font-size: 0.7em; }
         }
     </style>
 </head>
@@ -72,53 +88,72 @@
     <header>
         <img src="icon.png" alt="">
         <h1>OP育成セミナー 宿題作成アプリ<br>使い方のご紹介</h1>
-        <p>7つの短い動画で、症例の入力から PowerPoint の出力までを紹介します（全部で約5分）。</p>
+        <p>インストールと最初の起動、使い方の7つの章（全部で約5分）、提出の前の注意を、短い動画で紹介します。</p>
     </header>
 
     <section class="card">
         <video id="player" controls playsinline preload="metadata" poster="ch1.jpg" src="ch1.mp4"></video>
         <div class="now"><span class="num" id="now-num"></span><span class="name" id="now-name"></span></div>
+        <p class="vid-error" id="vid-error" role="alert" hidden>動画を読み込めませんでした。ページを再読み込みしてください。直らないときは、別のブラウザでお試しください。<button type="button" id="reload">再読み込み</button></p>
         <div class="controls">
-            <button type="button" id="prev">前の章</button>
-            <button type="button" id="next">次の章</button>
-            <label><input type="checkbox" id="auto" checked>終わったら次の章を続けて再生する</label>
+            <button type="button" id="prev">前の動画</button>
+            <button type="button" id="next">次の動画</button>
+            <label><input type="checkbox" id="auto" checked>終わったら次の動画を続けて再生する</label>
         </div>
     </section>
 
-    <section class="card">
-        <h2>章の一覧</h2>
+    <section class="card part" id="part1">
+        <h2><span class="step">1</span>はじめに<span class="sub">インストールと最初の起動</span></h2>
+        <p class="intro">お使いのパソコンに合わせて、Mac か Windows の<strong>どちらか一方だけ</strong>をご覧ください。アプリの入手方法は、セミナーからの案内をご覧ください。</p>
         <ol class="list">
-            <li><button type="button" class="chapter" data-i="0">
+            <li><button type="button" class="chapter" data-i="0" id="v-setup-mac">
+                <span class="num">Mac</span>
+                <span class="body"><span class="name"><span class="ph">インストールと</span><span class="ph">最初の起動</span></span><span class="sum">Mac をお使いの方はこちらです。</span></span>
+                <span class="time">0:51</span>
+            </button></li>
+            <li><button type="button" class="chapter" data-i="1" id="v-setup-win">
+                <span class="num long">Windows</span>
+                <span class="body"><span class="name"><span class="ph">インストールと</span><span class="ph">最初の起動</span></span><span class="sum">Windows をお使いの方はこちらです。</span></span>
+                <span class="time">0:31</span>
+            </button></li>
+        </ol>
+    </section>
+
+    <section class="card part" id="part2">
+        <h2><span class="step">2</span>使い方<span class="sub">第1章〜第7章</span></h2>
+        <p class="intro">症例の入力から PowerPoint の出力までを、7つの章で紹介します。</p>
+        <ol class="list">
+            <li><button type="button" class="chapter" data-i="2" id="v-ch1">
                 <span class="num">第1章</span>
                 <span class="body"><span class="name">このアプリでできること</span><span class="sum">何が作れるか、どこが楽になるかを紹介します。</span></span>
                 <span class="time">0:53</span>
             </button></li>
-            <li><button type="button" class="chapter" data-i="1">
+            <li><button type="button" class="chapter" data-i="3" id="v-ch2">
                 <span class="num">第2章</span>
                 <span class="body"><span class="name">症例を作る</span><span class="sum">新しい症例を作り、症例概要を入力します。</span></span>
                 <span class="time">0:32</span>
             </button></li>
-            <li><button type="button" class="chapter" data-i="2">
+            <li><button type="button" class="chapter" data-i="4" id="v-ch3">
                 <span class="num">第3章</span>
                 <span class="body"><span class="name">初診時の記録を入れる</span><span class="sum">写真、X線と予後判定、歯周検査を入力します。</span></span>
                 <span class="time">1:15</span>
             </button></li>
-            <li><button type="button" class="chapter" data-i="3">
+            <li><button type="button" class="chapter" data-i="5" id="v-ch4">
                 <span class="num">第4章</span>
                 <span class="body"><span class="name">う蝕リスク</span><span class="sum">DMFT とカリオグラムを入力します。</span></span>
                 <span class="time">0:33</span>
             </button></li>
-            <li><button type="button" class="chapter" data-i="4">
+            <li><button type="button" class="chapter" data-i="6" id="v-ch5">
                 <span class="num">第5章</span>
                 <span class="body"><span class="name">再評価1・再評価2</span><span class="sum">再評価で入れる項目と、前回の内容の引き継ぎ方です。</span></span>
                 <span class="time">0:43</span>
             </button></li>
-            <li><button type="button" class="chapter" data-i="5">
+            <li><button type="button" class="chapter" data-i="7" id="v-ch6">
                 <span class="num">第6章</span>
                 <span class="body"><span class="name">PowerPoint に出力する</span><span class="sum">提出するステージを選んで、pptx を出力します。</span></span>
                 <span class="time">0:30</span>
             </button></li>
-            <li><button type="button" class="chapter" data-i="6">
+            <li><button type="button" class="chapter" data-i="8" id="v-ch7">
                 <span class="num">第7章</span>
                 <span class="body"><span class="name">症例一覧と便利な機能</span><span class="sum">進み具合の確認、まとめて出力、長期経過のスライドです。</span></span>
                 <span class="time">0:32</span>
@@ -126,9 +161,21 @@
         </ol>
     </section>
 
+    <section class="card part" id="part3">
+        <h2><span class="step">3</span>提出の前に<span class="sub">個人情報を守って提出する</span></h2>
+        <p class="intro">宿題を提出する前にご覧ください。</p>
+        <ol class="list">
+            <li><button type="button" class="chapter" data-i="9" id="v-privacy">
+                <span class="num"></span>
+                <span class="body"><span class="name">個人情報を守って提出する</span><span class="sum">氏名を通し番号とイニシャルに置き換え、顔写真に目線を入れます。</span></span>
+                <span class="time">1:37</span>
+            </button></li>
+        </ol>
+    </section>
+
     <section class="card">
         <details>
-            <summary>この章の説明を文字で読む</summary>
+            <summary>この動画の説明を文字で読む</summary>
             <div id="text"></div>
         </details>
     </section>
@@ -139,7 +186,7 @@
     </footer>
 </div>
 <script>
-    const chapters = [{"n": "1", "title": "このアプリでできること", "summary": "何が作れるか、どこが楽になるかを紹介します。", "time": "0:53", "text": ["OP育成セミナーの宿題スライドショーを作るアプリの使い方をご紹介します。", "このアプリは、症例の情報を入力して写真や検査の画像を取り込むだけで、宿題フォーマットの PowerPoint、19枚を作ります。", "日付や年齢などは自動で入り、写真や表を手作業で並べる手間がなくなるので、スライドを速く作ることができます。", "ステージごとに必要な項目が決まっているので、何を用意すればよいか迷いません。", "複数の症例を同時に進めることができ、どの症例がどこまで進んでいるかを一覧で確認できます。", "診療の場で入力して、そのままスライドショーで、患者さんへの説明や院内での共有に使うこともできます。", "入力した内容は、症例ごとにデータとして保存されます。"]}, {"n": "2", "title": "症例を作る", "summary": "新しい症例を作り、症例概要を入力します。", "time": "0:32", "text": ["はじめに、症例一覧の「新しい症例を作る」をクリックします。", "患者IDと氏名を入力します。患者IDは症例を見分けるためのもので、スライドには表示されません。", "症例概要のページで、生年月日、初診日、主訴、現病歴などを入力します。年齢は自動で計算されます。", "入力した内容は自動で保存されます。"]}, {"n": "3", "title": "初診時の記録を入れる", "summary": "写真、X線と予後判定、歯周検査を入力します。", "time": "1:15", "text": ["左の一覧から「初診時」を選び、日付を入力します。", "「写真・セルフケア」では、規格写真4枚法、規格写真9枚法、染め出し写真を取り込みます。画像は、ドラッグして枠に落とすか、「選ぶ」「貼り付け」で取り込めます。", "1枚ずつの写真しかないときは、「組写真を作る」で写真を並べて、1枚の組写真にできます。", "右側には、セルフケアの頻度や使っている用具など、ホームケアの内容を入力します。", "「X線・予後判定」では、18枚法のデンタルX線写真や、パノラマX線写真を取り込み、FDI歯式のセルをクリックして、それぞれぺリオ、カリエス、エンドについてgood、questionable、hopeless を切り替えます。総合判定は重症度の大きいものへ自動判定されます。", "「歯周検査」では、各医院の様式に応じて、1枚にまとまったチャートの画像、またはポケットとプラークの2枚に分けた画像を取り込み、PCR、4ミリ以上のポケットの割合、BOP を入力して、歯周病の分類を選びます。"]}, {"n": "4", "title": "う蝕リスク", "summary": "DMFT とカリオグラムを入力します。", "time": "0:33", "text": ["「う蝕リスク」のタブで DMFT を入力すると、歯科疾患実態調査の同じ年代の平均と比べて、う蝕経験のスコアが自動で判定されます。", "図の上には、患者さんの位置が点で表示されます。", "カリオグラムは、各項目のスコアを選び、円グラフの画像を取り込みます。"]}, {"n": "5", "title": "再評価1・再評価2", "summary": "再評価で入れる項目と、前回の内容の引き継ぎ方です。", "time": "0:43", "text": ["再評価1と再評価2も、初診時と同じように入力します。", "再評価1では、規格写真、X線と予後判定、DMFT は必要ありません。画面に「不要」と表示されますので、空のままで構いません。", "再評価2では、すべての項目を入力します。予後判定やカリオグラムのスコアは、前回の内容を引き継いでから直すこともできます。", "このほかに、治療計画、歯周病リスク評価、考察のページがあります。歯周病リスク評価は、OHIS か PRA のどちらかを選びます。"]}, {"n": "6", "title": "PowerPoint に出力する", "summary": "提出するステージを選んで、pptx を出力します。", "time": "0:30", "text": ["「PowerPoint 出力」のページで、提出するステージを選びます。「初診時まで」「再評価1まで」「再評価2まで」のボタンで、必要なスライドがまとめて選ばれます。", "右側には、まだ入力されていない項目が表示されます。", "「pptx を出力する」を押して、保存する場所を決めます。", "出来上がったファイルは、PowerPoint でそのまま開いて、手直しすることもできます。"]}, {"n": "7", "title": "症例一覧と便利な機能", "summary": "進み具合の確認、まとめて出力、長期経過のスライドです。", "time": "0:32", "text": ["症例一覧では、ステージごとに、未入力の項目が残りいくつあるかを確認できます。すべて入力すると「完了」と表示されます。", "「選択」にチェックを入れた症例は、まとめて出力できます。", "再評価3以降を、番号や任意の名前で追加して、長期経過のスライドを作成することができます。", "以上で、使い方のご紹介を終わります。"]}];
+    const chapters = [{"key": "mac", "file": "setup-mac", "now": "はじめに（Mac）", "title": "インストールと最初の起動", "sec": 51, "text": ["配布されたファイルを開き、アプリのアイコンを、アプリケーションフォルダへドラッグします。", "初めて起動すると、「開発元を検証できないため開けません」という内容の警告が出ます。これは、このアプリに Apple の署名を付けていないためで、故障ではありません。ここでは「完了」を押して、いったん閉じます。", "次に、「システム設定」の「プライバシーとセキュリティ」を開き、下のほうにある「このまま開く」を押します。", "確認の窓で、もう一度「このまま開く」を選び、Mac のパスワードを入力すると起動します。この操作が必要なのは、最初の1回だけです。", "なお、この操作は、セミナーから案内された正規の配布ファイルに限って行ってください。"], "next": 2, "prev": -1}, {"key": "win", "file": "setup-win", "now": "はじめに（Windows）", "title": "インストールと最初の起動", "sec": 31, "text": ["配布されたインストーラを、ダブルクリックします。", "「Windows によって PC が保護されました」という青い画面が出たら、「詳細情報」を押し、続いて「実行」を押します。", "あとは、画面の案内に沿って進めると、インストールが終わります。", "この操作も、セミナーから案内された正規の配布ファイルに限って行ってください。"], "next": 2, "prev": -1}, {"key": "1", "file": "ch1", "now": "第1章", "title": "このアプリでできること", "sec": 53, "text": ["OP育成セミナーの宿題スライドショーを作るアプリの使い方をご紹介します。", "このアプリは、症例の情報を入力して写真や検査の画像を取り込むだけで、宿題フォーマットの PowerPoint、19枚を作ります。", "日付や年齢などは自動で入り、写真や表を手作業で並べる手間がなくなるので、スライドを速く作ることができます。", "ステージごとに必要な項目が決まっているので、何を用意すればよいか迷いません。", "複数の症例を同時に進めることができ、どの症例がどこまで進んでいるかを一覧で確認できます。", "診療の場で入力して、そのままスライドショーで、患者さんへの説明や院内での共有に使うこともできます。", "入力した内容は、症例ごとにデータとして保存されます。"], "next": 3, "prev": -1}, {"key": "2", "file": "ch2", "now": "第2章", "title": "症例を作る", "sec": 32, "text": ["はじめに、症例一覧の「新しい症例を作る」をクリックします。", "患者IDと氏名を入力します。患者IDは症例を見分けるためのもので、スライドには表示されません。", "症例概要のページで、生年月日、初診日、主訴、現病歴などを入力します。年齢は自動で計算されます。", "入力した内容は自動で保存されます。"], "next": 4, "prev": 2}, {"key": "3", "file": "ch3", "now": "第3章", "title": "初診時の記録を入れる", "sec": 75, "text": ["左の一覧から「初診時」を選び、日付を入力します。", "「写真・セルフケア」では、規格写真4枚法、規格写真9枚法、染め出し写真を取り込みます。画像は、ドラッグして枠に落とすか、「選ぶ」「貼り付け」で取り込めます。", "1枚ずつの写真しかないときは、「組写真を作る」で写真を並べて、1枚の組写真にできます。", "右側には、セルフケアの頻度や使っている用具など、ホームケアの内容を入力します。", "「X線・予後判定」では、18枚法のデンタルX線写真や、パノラマX線写真を取り込み、FDI歯式のセルをクリックして、それぞれぺリオ、カリエス、エンドについてgood、questionable、hopeless を切り替えます。総合判定は重症度の大きいものへ自動判定されます。", "「歯周検査」では、各医院の様式に応じて、1枚にまとまったチャートの画像、またはポケットとプラークの2枚に分けた画像を取り込み、PCR、4ミリ以上のポケットの割合、BOP を入力して、歯周病の分類を選びます。"], "next": 5, "prev": 3}, {"key": "4", "file": "ch4", "now": "第4章", "title": "う蝕リスク", "sec": 33, "text": ["「う蝕リスク」のタブで DMFT を入力すると、歯科疾患実態調査の同じ年代の平均と比べて、う蝕経験のスコアが自動で判定されます。", "図の上には、患者さんの位置が点で表示されます。", "カリオグラムは、各項目のスコアを選び、円グラフの画像を取り込みます。"], "next": 6, "prev": 4}, {"key": "5", "file": "ch5", "now": "第5章", "title": "再評価1・再評価2", "sec": 43, "text": ["再評価1と再評価2も、初診時と同じように入力します。", "再評価1では、規格写真、X線と予後判定、DMFT は必要ありません。画面に「不要」と表示されますので、空のままで構いません。", "再評価2では、すべての項目を入力します。予後判定やカリオグラムのスコアは、前回の内容を引き継いでから直すこともできます。", "このほかに、治療計画、歯周病リスク評価、考察のページがあります。歯周病リスク評価は、OHIS か PRA のどちらかを選びます。"], "next": 7, "prev": 5}, {"key": "6", "file": "ch6", "now": "第6章", "title": "PowerPoint に出力する", "sec": 30, "text": ["「PowerPoint 出力」のページで、提出するステージを選びます。「初診時まで」「再評価1まで」「再評価2まで」のボタンで、必要なスライドがまとめて選ばれます。", "右側には、まだ入力されていない項目が表示されます。", "「pptx を出力する」を押して、保存する場所を決めます。", "出来上がったファイルは、PowerPoint でそのまま開いて、手直しすることもできます。"], "next": 8, "prev": 6}, {"key": "7", "file": "ch7", "now": "第7章", "title": "症例一覧と便利な機能", "sec": 32, "text": ["症例一覧では、ステージごとに、未入力の項目が残りいくつあるかを確認できます。すべて入力すると「完了」と表示されます。", "「選択」にチェックを入れた症例は、まとめて出力できます。", "再評価3以降を、番号や任意の名前で追加して、長期経過のスライドを作成することができます。", "以上で、使い方のご紹介を終わります。"], "next": 9, "prev": 7}, {"key": "privacy", "file": "privacy", "now": "提出の前に", "title": "個人情報を守って提出する", "sec": 97, "text": ["宿題を提出するときに、患者さんの氏名を通し番号とイニシャルに置き換え、顔写真に目線を入れることができます。", "症例概要の「フリガナ」に、姓と名の間を空けて入力すると、イニシャルが自動で作られます。", "「通し番号」は、手で入力するか、「自動で付ける」を押して、ほかの症例と重ならない番号を入れます。", "「PowerPoint 出力」のページで、氏名の出し方を選びます。通し番号とイニシャル、氏名を出さない、氏名をそのまま出す、の3つです。", "氏名を出さないときは、ファイル名にも氏名を使いません。スライドに入る氏名は、ファイル名の下の行で確かめられます。", "顔写真には目線を入れられます。写真の枠の「目線・隠す」を押します。", "「目線を追加」で黒い帯が出ます。帯をドラッグして目の上に動かし、下のつまみで、幅、太さ、傾きを合わせます。", "画像の何もないところをドラッグすると、その範囲を隠す帯ができます。チャートやX線の画像に写り込んだ氏名も、同じ画面で隠せます。", "「決定」を押します。元の画像は書き換えられず、出力する PowerPoint には、帯を焼き込んだ画像が入ります。", "ステージごとのスライドの右上には、氏名または通し番号とイニシャル、性別、その時点の年齢が、自動で入ります。", "症例一覧の「通し番号を自動で割り振る」を押すと、番号のない症例に、まとめて番号が付きます。", "まとめて出力するときも、出力の前に、氏名の出し方を選べます。"], "next": -1, "prev": 8}];
     const player = document.getElementById("player");
     const buttons = [...document.querySelectorAll(".chapter")];
     let current = 0;
@@ -147,16 +194,17 @@
     function show(i, play) {
         current = i;
         const c = chapters[i];
-        player.poster = "ch" + c.n + ".jpg";
-        player.src = "ch" + c.n + ".mp4";
-        document.getElementById("now-num").textContent = "第" + c.n + "章";
+        player.poster = c.file + ".jpg";
+        document.getElementById("vid-error").hidden = true;
+        player.src = c.file + ".mp4";
+        document.getElementById("now-num").textContent = c.now;
         document.getElementById("now-name").textContent = c.title;
         buttons.forEach((b, k) => {
             b.classList.toggle("on", k === i);
             if (k === i) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current");
         });
-        document.getElementById("prev").disabled = i === 0;
-        document.getElementById("next").disabled = i === chapters.length - 1;
+        document.getElementById("prev").disabled = c.prev < 0;
+        document.getElementById("next").disabled = c.next < 0;
         const box = document.getElementById("text");
         box.replaceChildren(...c.text.map(t => Object.assign(document.createElement("p"), { textContent: t })));
         if (play) {
@@ -166,12 +214,17 @@
     }
 
     buttons.forEach(b => b.addEventListener("click", () => show(Number(b.dataset.i), true)));
-    document.getElementById("prev").addEventListener("click", () => show(current - 1, true));
-    document.getElementById("next").addEventListener("click", () => show(current + 1, true));
+    document.getElementById("prev").addEventListener("click", () => show(chapters[current].prev, true));
+    document.getElementById("next").addEventListener("click", () => show(chapters[current].next, true));
+    // 動画を読み込めなかったときは、ブラウザの英語や灰色の表示だけにせず、日本語で案内する
+    player.addEventListener("error", () => { document.getElementById("vid-error").hidden = false; });
+    document.getElementById("reload").addEventListener("click", () => location.reload());
     player.addEventListener("ended", () => {
-        if (document.getElementById("auto").checked && current < chapters.length - 1) show(current + 1, true);
+        if (document.getElementById("auto").checked && chapters[current].next >= 0) show(chapters[current].next, true);
     });
-    show(0, false);
+    // ページの名前のあとに #ch3 や #setup-mac を付けると、その動画を出して開く
+    const fromLink = chapters.findIndex(c => "#" + c.file === location.hash);
+    show(fromLink >= 0 ? fromLink : 2, false);
 </script>
 </body>
 </html>
